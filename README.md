@@ -110,6 +110,28 @@ model-tomatoes model Nova-3
 The store is `reviews-store.json` (or `--store`, or `MODEL_TOMATOES_STORE`). `model` now takes the model
 name first and the reviews file second.
 
+## Invite reviewers
+
+```bash
+export PUBLIC_URL=https://reviews.example.com
+model-tomatoes invite-create --note "Ana, ML lead at Acme"            # prints a private review link
+model-tomatoes invite-create --role critic --note "Sam, Latent Space"
+model-tomatoes invites                     # who used each invite and how many reviews it carries
+model-tomatoes invite-revoke INV002        # that reviewer's reviews stop counting everywhere
+model-tomatoes invites-required on         # only invited reviewers can review
+model-tomatoes scores --verified-only      # count invited reviewers only
+```
+
+- **The link is the reviewer's credential.** It opens a review page in the hosted app (`/review`) with no
+  account or API key. The first review binds it to the reviewer's name, and afterwards only that person can use
+  it. Reviews sent with it are marked verified, and a critic invite makes them critic reviews.
+- **No impersonation:** nobody can review under an invited reviewer's name without their link, and two
+  invites cannot claim the same name.
+- **Revoking is retroactive:** a reviewer found to be fake is dropped from every score at once.
+- Only a hash of each token is stored. Unused invites expire after `--days` (30 by default).
+- **Tried in a browser:** a critic invite opened the page, the review saved as verified, and revoking it
+  removed it from the score. No real reviewers have been invited yet.
+
 ## Roadmap
 
 - Verified usage via API-key-signed attestations (proof you actually used it)

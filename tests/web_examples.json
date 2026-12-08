@@ -31,11 +31,24 @@
    "reviewer": "ana",
    "rating": 4.5,
    "text": "Strong on long agent tasks",
-   "hours": 0
+   "hours": 0,
+   "invite": ""
   }
  },
  {
   "op": "scores",
+  "payload": {}
+ },
+ {
+  "op": "invite-create",
+  "payload": {
+   "role": "critic",
+   "note": "Ana, ML lead",
+   "days": 30
+  }
+ },
+ {
+  "op": "invites",
   "payload": {}
  }
 ]
